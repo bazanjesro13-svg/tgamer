@@ -20,7 +20,7 @@ const pool = mysql.createPool({
   user: process.env.DB_USER || 'root',
   password: process.env.DB_PASSWORD || '',
   database: process.env.DB_NAME || 'SISTEMAF',
-  waitForConnections: true, connectionLimit: 10, queueLimit: 0
+  waitForConnections: true, connectionLimit: 2, queueLimit: 0
 });
 const JWT_SECRET = process.env.JWT_SECRET;
 if (!JWT_SECRET || JWT_SECRET.length < 32) {
