@@ -13,7 +13,7 @@ const appState = {
 let currentFacturaItems = [];
 
 // API Configuration
-const API_BASE_URL = 'http://localhost:8081';
+const API_BASE_URL = '';
 
 // API Helper Function
 async function apiCall(endpoint, options = {}) {

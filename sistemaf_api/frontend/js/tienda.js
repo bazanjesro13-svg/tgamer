@@ -1,4 +1,4 @@
-const API='http://localhost:8081';
+const API='';
 const $=s=>document.querySelector(s);
 let products=[],cart=[],category='todos';
 const money=n=>'S/ '+Number(n).toFixed(2);
@@ -43,3 +43,4 @@ $('#checkout-form').addEventListener('submit',async e=>{
  finally{btn.disabled=false;btn.textContent='Confirmar pedido';}
 });
 load();renderCart();
+

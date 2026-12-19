@@ -5,10 +5,14 @@ import mysql from 'mysql2/promise';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import swaggerUi from 'swagger-ui-express';
+import path from 'path';
+import { fileURLToPath } from 'url';
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const app = express();
 app.use(cors({ origin: process.env.CORS_ORIGIN?.split(',') || ['http://127.0.0.1:5500','http://localhost:5500','http://127.0.0.1:5501','http://localhost:5501'] }));
 app.use(express.json({ limit: '1mb' }));
+app.use(express.static(path.join(__dirname, '../frontend')));
 
 const pool = mysql.createPool({
   host: process.env.DB_HOST || 'localhost',
